@@ -1,0 +1,457 @@
+/* the 100vh and 100vw set the size of the body to fill the viewport (screen) */
+body {
+  height: 100vh;
+  width: 100vw;
+  display: block;
+  margin: 0;
+  background-image: url("images/kitchenbg.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* classes to specify color */
+.top-row {
+  height: 45%;
+  width: 100%;
+  display: flex;
+}
+.bottom-row {
+  height: 55%;
+  width: 100%;
+}
+.column {
+  height: 100%;
+  width: 50%;
+  display: flex;
+}
+.box {
+  height: 100%;
+  width: 100%;
+}
+.row {
+  height: 25%;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  color: black;
+  display: flex;
+}
+
+/* dialogue stuff */
+.dialogue-modal {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  align-items: end;
+  background-color: rgba(32, 32, 32, 0.5);
+}
+.dialogue-row {
+  transform: translate(0%, 80%);
+  margin: 0;
+  width: 100%;
+  height: 35%;
+  display: block;
+  align-items: start;
+  padding: 15px;
+  background-color: #edc38b;
+}
+.dialogue-top {
+  width: 100%;
+  height: 80%;
+  display: flex;
+}
+.dialogue-bottom {
+  width: 100%;
+  height: 20%;
+  display: flex;
+}
+
+.dialogue-box {
+  width: 75%;
+  height: 100%;
+}
+.dialogue-icon {
+  width: 25%;
+  height: 100%;
+}
+
+/* text */
+.instr1 {
+  position: absolute;
+  top: 30%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+}
+.instr2 {
+  position: absolute;
+  top: 39%;
+  bottom: 20%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+}
+.instr3 {
+  position: absolute;
+  top: 38%;
+  bottom: 20%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+}
+
+p {
+  font-family: "Arial";
+}
+p1 {
+  font-family: "Arial";
+  font-size: 3rem;
+}
+
+/* cool looking effects */
+.clickable {
+  filter: drop-shadow(2px 4px 3px);
+}
+
+.clickable2 {
+  filter: drop-shadow(2px 4px 3px);
+}
+
+.clickable3 {
+  filter: drop-shadow(2px 4px 3px);
+}
+/* changes to the style when the user HOVERS */
+.clickable:hover {
+  cursor: pointer;
+  filter: drop-shadow(2px 6px 3px);
+  transform: scale(1.04);
+}
+
+.clickable2:hover {
+  cursor: pointer;
+}
+
+.clickable3:hover {
+  cursor: pointer;
+  filter: drop-shadow(2px 6px 3px);
+  transform: scale(1.04);
+  color: yellow;
+}
+/* changes to the style when the user CLICKS */
+.clickable:active {
+  filter: drop-shadow(0px 0px 3px);
+  transform: scale(0.98);
+}
+
+.clickable2:active {
+  filter: drop-shadow(1px 2px 2px);
+}
+
+.clickable3:active {
+  filter: drop-shadow(0px 0px 3px);
+  transform: scale(0.98);
+}
+
+.unclickable {
+  pointer-events: none;
+  opacity: 50%;
+}
+
+/* instruction modal stuff */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1c1c;
+  opacity: 0.95;
+}
+.modal-body {
+  display: block;
+  width: 50%;
+  height: 90%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+
+.close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 18%;
+  right: 28%;
+  z-index: 1;
+  font-size: 50px;
+  font-weight: bold;
+}
+.close:hover,
+.close:focus {
+  color: rgb(90, 90, 90) aaa;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#myModal {
+  display: none;
+}
+
+/* board modal stuff */
+.board-modal {
+  display: none;
+  position: fixed;
+  top: 60%;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 40%;
+  background-color: #1c1c1c;
+  opacity: 0.95;
+}
+.board-modal-body {
+  display: block;
+  width: 80%;
+  height: 70%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+
+.board-close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 66%;
+  right: 11%;
+  font-size: 50px;
+  font-weight: bold;
+}
+.board-close:hover,
+.board-close:focus {
+  color: rgb(90, 90, 90) aaa;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#boardModal {
+  display: none;
+}
+
+.board-text {
+  position: absolute;
+  top: 25%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+.board-answer {
+  /* somehow the positioning is messing it up */
+  position: relative;
+  top: 45%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  font-size: 25px;
+}
+.board-submit {
+  position: relative;
+  top: 70%;
+  bottom: 50%;
+  left: 28.5%;
+  transform: translate(-50%, -40%);
+  font-size: 25px;
+}
+
+/* sink modal stuff */
+.sink-modal {
+  display: none;
+  position: fixed;
+  top: 60%;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 40%;
+  background-color: #1c1c1c;
+  opacity: 0.95;
+}
+.sink-modal-body {
+  display: block;
+  width: 80%;
+  height: 70%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+
+.sink-close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 66%;
+  right: 11%;
+  font-size: 50px;
+  font-weight: bold;
+}
+.sink-close:hover,
+.sink-close:focus {
+  color: rgb(90, 90, 90) aaa;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#sinkModal {
+  display: none;
+}
+
+.sink-text {
+  position: absolute;
+  top: 25%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+.sink-answer {
+  /* somehow the positioning is messing it up */
+  position: relative;
+  top: 45%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  font-size: 25px;
+}
+.sink-submit {
+  position: relative;
+  top: 70%;
+  bottom: 50%;
+  left: 28.5%;
+  transform: translate(-50%, -40%);
+  font-size: 25px;
+}
+
+/* stove modal stuff */
+.stove-modal {
+  display: none;
+  position: fixed;
+  top: 60%;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 40%;
+  background-color: #1c1c1c;
+  opacity: 0.95;
+}
+.stove-modal-body {
+  display: block;
+  width: 80%;
+  height: 70%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+
+.stove-close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 66%;
+  right: 11%;
+  font-size: 50px;
+  font-weight: bold;
+}
+.stove-close:hover,
+.stove-close:focus {
+  color: rgb(90, 90, 90) aaa;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#stoveModal {
+  display: none;
+}
+
+.stove-text {
+  position: absolute;
+  top: 25%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+.stove-answer {
+  /* somehow the positioning is messing it up */
+  position: relative;
+  top: 45%;
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  font-size: 25px;
+}
+.stove-submit {
+  position: relative;
+  top: 70%;
+  bottom: 50%;
+  left: 28.5%;
+  transform: translate(-50%, -40%);
+  font-size: 25px;
+}
+
+/* content appearance */
+.center-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.large-image {
+  max-height: 90%;
+  max-width: 90%;
+}
+.medium-image {
+  max-height: 80%;
+  max-width: 80%;
+}
+.small-image {
+  max-height: 70%;
+  max-width: 70%;
+}
+
+.hidden {
+  display: none;
+}
+
+.arrow {
+  align-items: end;
+}
+
+/* classes to specify color */
+.green {
+  background-color: #008d24;
+}
+.light_blue {
+  background-color: #0b69c0;
+}
+.purple {
+  background-color: #3a246d;
+}
+.red {
+  background-color: #ca1b22;
+}
+.orange {
+  background-color: #ea6626;
+}
+.light-gray {
+  background-color: #a7a7a7;
+}
+.dark-gray {
+  background-color: #3d3d3d;
+}
