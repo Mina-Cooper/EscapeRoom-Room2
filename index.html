@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- make sure you LINK the HTML and CSS files together -->
+    <link rel="stylesheet" href="style.css" />
+    <title>Escape Room / Room 2</title>
+  </head>
+  <body>
+    <!-- children of the body element -->
+    <div class="top-row">
+      <div class="box center-content">
+        <img
+          src="images/board.jpeg"
+          class="medium-image clickable hidden"
+          onclick="openBoardModal()"
+          id="boardImage"
+          draggable="false"
+        />
+      </div>
+      <div class="box center-content">
+        <img
+          src="images/instructions.png"
+          class="small-image clickable3 hidden"
+          onclick="openModal()"
+          id="instrImage"
+          draggable="false"
+        />
+      </div>
+      <div class="box center-content">
+        <img
+          src="images/sink.jpeg"
+          class="medium-image clickable hidden"
+          onclick="openSinkModal()"
+          id="sinkImage"
+          draggable="false"
+        />
+      </div>
+    </div>
+    <div class="bottom-row center-content">
+      <img
+        src="images/oven.jpeg"
+        class="large-image clickable hidden"
+        onclick="openStoveModal()"
+        id="stoveImage"
+        draggable="false"
+      />
+    </div>
+
+    <!-- dialogue modal -->
+    <div class="dialogue-modal center-content" id="dialogueModal">
+      <div class="dialogue-row">
+        <div class="dialogue-top">
+          <div class="dialogue-box">
+            <b><p1>GORDON RAMSAY</p1></b>
+            <br />
+            <p1 id="dialogue"> I heard that, you b*****d!</p1>
+          </div>
+          <div class="dialogue-icon center-content">
+            <img src="images/gordon.jpeg" />
+          </div>
+        </div>
+        <div class="dialogue-bottom">
+          <img
+            src="images/goback.jpeg"
+            class="clickable2 unclickable"
+            id="goBack"
+            onclick="goBackDialogue()"
+            draggable="false"
+          />
+          <img
+            src="images/advance.jpeg"
+            class="clickable2"
+            id="advance"
+            onclick="advanceDialogue()"
+            draggable="false"
+          />
+          <img
+            src="images/close.jpeg"
+            class="clickable2 hidden"
+            id="close"
+            onclick="closeDialogue()"
+            draggable="false"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- the modal -->
+    <div class="modal center-content" id="myModal">
+      <span class="close clickable" onclick="closeModal()">&times;</span>
+      <div class="modal-body">
+        <div class="row center-content">
+          <img
+            src="images/instrbg.jpeg"
+            class="large-image"
+            draggable="false"
+          />
+          <div class="instr1">
+            <p>Chop: Take the tomato and chop</p>
+            <p>it into (2*10)/4 slices! PS, aren’t</p>
+            <p>Caesar ciphers so cool?</p>
+          </div>
+        </div>
+        <div class="row center-content">
+          <img
+            src="images/instrbg.jpeg"
+            class="large-image"
+            draggable="false"
+          />
+          <div class="instr2">
+            <p>Wash: Throw the lettuce</p>
+            <p>in the sink. Wash</p>
+            <p>for whq minutes.</p>
+          </div>
+        </div>
+        <div class="row center-content">
+          <img
+            src="images/instrbg.jpeg"
+            class="large-image"
+            draggable="false"
+          />
+          <div class="instr3">
+            <p>Cook: Set the stove to</p>
+            <p>rqh wkrxvdqg degrees, and for two</p>
+            <p>minutes! Don’t worry about flipping!</p>
+          </div>
+        </div>
+        <div class="row center-content">
+          <img src="images/caesar.jpeg" class="small-image" draggable="false" />
+        </div>
+      </div>
+    </div>
+
+    <!-- modal for inputting the chopping answer -->
+    <div class="board-modal center-content" id="boardModal">
+      <span class="board-close clickable" onclick="closeBoardModal()"
+        >&times;</span
+      >
+      <div class="board-modal-body">
+        <div class="board-text">
+          <p>How many slices do you cut the tomato into?:</p>
+        </div>
+        <input
+          type="text"
+          id="boardText"
+          value=""
+          class="board-answer"
+          autocomplete="false"
+        />
+        <input
+          type="submit"
+          value="Submit!"
+          class="board-submit clickable2"
+          onclick="checkBoardAnswer()"
+        />
+      </div>
+    </div>
+
+    <!-- modal for the washing answer -->
+    <div class="sink-modal center-content" id="sinkModal">
+      <span class="sink-close clickable" onclick="closeSinkModal()"
+        >&times;</span
+      >
+      <div class="sink-modal-body">
+        <div class="sink-text">
+          <p>How many minutes do you wash the lettuce for?:</p>
+        </div>
+        <input
+          type="text"
+          id="sinkText"
+          value=""
+          class="sink-answer"
+          autocomplete="false"
+        />
+        <input
+          type="submit"
+          value="Submit!"
+          class="sink-submit clickable2"
+          onclick="checkSinkAnswer()"
+        />
+      </div>
+    </div>
+    <!-- modal for the cooking answer -->
+    <div class="stove-modal center-content" id="stoveModal">
+      <span class="stove-close clickable" onclick="closeStoveModal()"
+        >&times;</span
+      >
+      <div class="stove-modal-body">
+        <div class="stove-text">
+          <p>What temperature do you set the stove to?:</p>
+        </div>
+        <input
+          type="text"
+          id="stoveText"
+          value=""
+          class="stove-answer"
+          autocomplete="false"
+        />
+        <input
+          type="submit"
+          value="Submit!"
+          class="stove-submit clickable2"
+          onclick="checkStoveAnswer()"
+        />
+      </div>
+    </div>
+  </body>
+
+  <audio src="sounds/correct.wav" type="audio/mp3" id="correct"></audio>
+  <audio src="sounds/incorrect.wav" type="audio/mp3" id="incorrect"></audio>
+  <audio src="sounds/click.wav" type="audio/mp3" id="click"></audio>
+  <audio src="sounds/chop.mp3" type="audio/mp3" id="chop"></audio>
+  <audio src="sounds/page.mp3" type="audio/mp3" id="page"></audio>
+  <audio src="sounds/water.mp3" type="audio/mp3" id="water"></audio>
+  <audio src="sounds/fire.mp3" type="audio/mp3" id="fire"></audio>
+  <script src="script.js"></script>
+</html>
