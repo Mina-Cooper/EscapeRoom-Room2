@@ -77,7 +77,7 @@ function checkStoveAnswer() {
 
 // sending the player to the next room
 function nextRoom() {
-  window.location.href = "https://github.com/jboogie0801-dot/Cook-For-Your-Life-Room-3";
+  window.location.href = "https://jboogie0801-dot.github.io/Cook-For-Your-Life-Room-3/";
 }
 
 // everything here is for the dialogue
