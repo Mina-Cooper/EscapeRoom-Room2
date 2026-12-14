@@ -4,6 +4,7 @@ correctAnswers = 0;
 function checkBoardAnswer() {
   // check for correct answer
   let boardGuess = document.getElementById("boardText").value;
+  boardGuess = boardGuess.toLowerCase();
   if (boardGuess.includes("5")) {
     document.getElementById("correct").play();
     document.getElementById("chop").play();
@@ -27,6 +28,7 @@ function checkBoardAnswer() {
 function checkSinkAnswer() {
   // check for correct answer
   let sinkGuess = document.getElementById("sinkText").value;
+  sinkGuess = sinkGuess.toLowerCase();
   if (sinkGuess.includes("10")) {
     document.getElementById("correct").play();
     document.getElementById("water").play();
@@ -50,6 +52,7 @@ function checkSinkAnswer() {
 function checkStoveAnswer() {
   // check for correct answer
   let stoveGuess = document.getElementById("stoveText").value;
+  stoveGuess = stoveGuess.toLowerCase();
   if (stoveGuess.includes("1000")) {
     document.getElementById("correct").play();
     document.getElementById("fire").play();
