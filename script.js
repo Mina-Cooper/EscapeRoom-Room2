@@ -5,12 +5,12 @@ function checkBoardAnswer() {
   // check for correct answer
   let boardGuess = document.getElementById("boardText").value;
   boardGuess = boardGuess.toLowerCase();
-  if (boardGuess.includes("five")) {
+  if (boardGuess.includes("5")) {
     document.getElementById("correct").play();
     document.getElementById("chop").play();
     document.getElementById("boardImage").classList.add("unclickable");
     correctAnswers = correctAnswers + 1;
-  } else if (boardGuess.includes("5")) {
+  } else if (boardGuess.includes("five")) {
     document.getElementById("correct").play();
     document.getElementById("chop").play();
     document.getElementById("boardImage").classList.add("unclickable");
